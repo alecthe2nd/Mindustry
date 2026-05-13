@@ -652,27 +652,17 @@ public class UnitType extends UnlockableContent implements Senseable{
 
         var current = ai.currentCommand();
 
-        //return mining stances based on present items
-        if(current == UnitCommand.mineCommand){
-            out.add(UnitStance.mineAuto);
-            for(Item item : indexer.getAllPresentOres()){
-                if(unit.canMine(item) && ((mineFloor && indexer.hasOre(item)) || (mineWalls && indexer.hasWallOre(item)))){
-                    var itemStance = ItemUnitStance.getByItem(item);
-                    if(itemStance != null){
-                        out.add(itemStance);
-                    }
-                }
-            }
-        }else{
-            for(var stance : stances){
-                if(stance.isCompatible(current)){
-                    out.add(stance);
-                }
+        for(var stance : stances){
+            if(stance.isCompatible(current)){
+                out.add(stance);
             }
         }
 
-        //there might be duplicates, but that shouldn't cause issues
-        out.addAll(current.extraStances);
+        for(var stance : current.extraStances){
+            if(stance.condition.get(unit)){
+                out.add(stance);
+            }
+        }
     }
 
     public boolean allowStance(Unit unit, UnitStance stance){

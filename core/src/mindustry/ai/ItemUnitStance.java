@@ -4,7 +4,10 @@ import arc.*;
 import arc.scene.style.*;
 import arc.struct.*;
 import arc.util.*;
+import mindustry.gen.Unit;
 import mindustry.type.*;
+
+import static mindustry.Vars.indexer;
 
 public class ItemUnitStance extends UnitStance{
     private static ObjectMap<Item, ItemUnitStance> itemToStance = new ObjectMap<>();
@@ -15,6 +18,8 @@ public class ItemUnitStance extends UnitStance{
     public ItemUnitStance(Item item){
         super("item-" + item.name, "item-" + item.name, null);
         this.item = item;
+
+        this.condition = (Unit u)->(u.canMine(item) && ((u.type.mineFloor && indexer.hasOre(item)) || (u.type.mineWalls && indexer.hasWallOre(item))));
 
         incompatibleStances.add(UnitStance.mineAuto).addAll(UnitStance.mineAuto.incompatibleStances);
 

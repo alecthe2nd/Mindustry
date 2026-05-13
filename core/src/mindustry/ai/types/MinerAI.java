@@ -1,5 +1,6 @@
 package mindustry.ai.types;
 
+import arc.struct.Seq;
 import mindustry.ai.*;
 import mindustry.entities.units.*;
 import mindustry.gen.*;

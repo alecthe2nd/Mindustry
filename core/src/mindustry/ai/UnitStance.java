@@ -1,6 +1,7 @@
 package mindustry.ai;
 
 import arc.*;
+import arc.func.Boolf;
 import arc.input.*;
 import arc.scene.style.*;
 import arc.struct.*;
@@ -24,6 +25,9 @@ public class UnitStance extends MappableContent{
     public Seq<UnitStance> incompatibleStances = new Seq<>();
     /** If true, this stance can be toggled on or off. */
     public boolean toggle = true;
+
+    /** A condition for whether this stance should be shown. Used to hide stances that aren't applicable in a given map.*/
+    public Boolf<Unit> condition = (Unit u)->true;
 
     /** Incompatible stances as a bitset for easier operations. This is where incompatibility is actually stored. */
     public Bits incompatibleStanceBits = new Bits(32), incompatibleCommandBits = new Bits(32);
@@ -94,12 +98,21 @@ public class UnitStance extends MappableContent{
         holdPosition = new UnitStance("holdposition", "effect", Binding.unitStanceHoldPosition);
         mineAuto = new UnitStance("mineauto", "settings", null, false);
 
+
         //Only vanilla items are supported for now
         for(Item item : Vars.content.items()){
             new ItemUnitStance(item);
         }
 
+        //repair and build commands can hold position
         Seq.with(UnitCommand.repairCommand, UnitCommand.assistCommand, UnitCommand.rebuildCommand)
         .each(c -> c.extraStances.add(holdPosition));
+
+        //mine command does not use these stances
+        Seq.with(stop, holdFire, pursueTarget, patrol, ram, boost, holdPosition)
+                .each(c -> c.incompatibleCommands.add(UnitCommand.mineCommand));
+
+        //mine command does use these
+        UnitCommand.mineCommand.extraStances.add(mineAuto).addAll(ItemUnitStance.all());
     }
 }
