@@ -72,8 +72,8 @@ public class Rules{
     public boolean unitPayloadsExplode = false;
     /** Whether cores add to unit limit */
     public boolean unitCapVariable = true;
-    /** If true, unit spawn points are shown. */
-    public boolean showSpawns = false;
+    /** If true, unit spawn points are hidden. */
+    public boolean hideSpawns = true;
     /** Multiplies power output of solar panels. */
     public float solarMultiplier = 1f;
     /** How fast unit factories build units. */
@@ -88,6 +88,8 @@ public class Rules{
     public float unitCrashDamageMultiplier = 1f;
     /** How fast units can mine. */
     public float unitMineSpeedMultiplier = 1f;
+    /** Time until unit factories activate (global). */
+    public float unitFactoryActivationDelay = 0f;
     /** If true, ghost blocks will appear upon destruction, letting builder blocks/units rebuild them. */
     public boolean ghostBlocks = true;
     /** If true, pings of players from other teams will be shown. */
@@ -98,6 +100,8 @@ public class Rules{
     public boolean logicUnitBuild = true;
     /** Whether to allow units to deconstruct blocks with logic. */
     public boolean logicUnitDeconstruct = false;
+    /** If false, world processors can't link to player structures. This is used in the campaign; see issue #12091 */
+    public boolean worldProcessorPlayerLink = true;
     /** If true, world processors can be edited and placed on this map. */
     public boolean allowEditWorldProcessors = false;
     /** If true, world processors no longer update. Used for testing. */
@@ -299,6 +303,10 @@ public class Rules{
 
     public boolean isBanned(UnitType unit){
         return unitWhitelist != bannedUnits.contains(unit);
+    }
+
+    public float unitActivationDelay(Team team){
+        return unitFactoryActivationDelay + teams.get(team).unitFactoryActivationDelay;
     }
 
     /** A team-specific ruleset. */
