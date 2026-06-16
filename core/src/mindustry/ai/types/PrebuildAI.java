@@ -15,7 +15,7 @@ import static mindustry.Vars.*;
 
 //don't use this yet, it's not functional!
 public class PrebuildAI extends AIController{
-    static float[] priorities = new float[Category.all.length];
+    static float[] priorities = new float[Category.all.size];
 
     static Seq<BlockPlan> tmpCopy = new Seq<>();
 

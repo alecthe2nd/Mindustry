@@ -41,7 +41,7 @@ public class PlacementFragment{
 
     Seq<Block> returnArray = new Seq<>(), returnArray2 = new Seq<>();
     Seq<Category> returnCatArray = new Seq<>();
-    boolean[] categoryEmpty = new boolean[Category.all.length];
+    boolean[] categoryEmpty = new boolean[Category.all.size];
     ObjectMap<Category,Block> selectedBlocks = new ObjectMap<>();
     ObjectFloatMap<Category> scrollPositions = new ObjectFloatMap<>();
     @Nullable Block menuHoverBlock;
@@ -210,8 +210,8 @@ public class PlacementFragment{
                     }
                 }else if(blockSelectEnd || Time.timeSinceMillis(blockSelectSeqMillis) > 400){ //1st number of combo, select category
                     //select only visible categories
-                    if(!getUnlockedByCategory(Category.all[i]).isEmpty()){
-                        currentCategory = Category.all[i];
+                    if(!getUnlockedByCategory(Category.all.get(i)).isEmpty()){
+                        currentCategory = Category.all.get(i);
                         if(input.block != null){
                             input.block = getSelectedBlock(currentCategory);
                         }
